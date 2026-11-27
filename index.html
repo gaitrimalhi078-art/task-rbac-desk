@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Access & Request Desk</title>
+  <style>
+    :root {
+      --bg: #f0fdfa;
+      --card: #ffffff;
+      --tint: #f8fafc;
+      --line: #ccfbf1;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #ccfbf1;
+      --amber-soft: #fef3c7;
+      --amber-ink: #92400e;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #ccfbf1, transparent 45%),
+                  radial-gradient(circle at bottom right, #e0f2fe, transparent 45%),
+                  var(--bg);
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 50px -20px rgba(15, 118, 110, 0.18);
+      padding: 30px;
+    }
+
+    .auth-card {
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .top-pill {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 8px;
+      margin: 20px 0;
+      background: var(--tint);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-switch button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-switch button.active {
+      background: var(--card);
+      color: var(--teal-dark);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-outline-rose {
+      background: #fff;
+      color: var(--rose);
+      border: 1px solid #fecdd3;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .btn-outline-rose:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-mini {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-tint {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .btn-danger {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .notice.error {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fecdd3;
+    }
+
+    .notice.success {
+      background: #f0fdfa;
+      color: #115e59;
+      border: 1px solid #99f6e4;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 8px;
+    }
+
+    .badge-manager {
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+    }
+
+    .badge-member {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .box {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .req-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: capitalize;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f1f5f9;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    @media (max-width: 720px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Auth -->
+    <div id="authBox" class="auth-card">
+      <span class="top-pill">Access & Request Desk</span>
+      <h1>Team Workspace</h1>
+      <p class="sub">Register or sign in to manage access requests</p>
+
+      <div class="mode-switch">
+        <button id="btnRegisterTab" type="button" class="active" onclick="setAuthMode('register')">Sign UP</button>
+        <button id="btnSigninTab" type="button" onclick="setAuthMode('signin')">Login</button>
+      </div>
+
+      <form id="authForm">
+        <div class="group" id="fullNameGroup">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" type="text" placeholder="Full name" />
+        </div>
+
+        <div class="group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="name@example.com" required />
+        </div>
+
+        <div class="group">
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Minimum 6 characters" required />
+        </div>
+
+        <div class="group" id="roleGroup">
+          <label for="role">Account Role</label>
+          <select id="role">
+            <option value="member">User</option>
+            <option value="manager">Admin</option>
+          </select>
+        </div>
+
+        <button id="authSubmit" type="submit" class="btn btn-teal">Create Account</button>
+      </form>
+
+      <div id="authNotice" class="notice hidden"></div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashBox" class="hidden">
+      <div class="dash-head">
+        <div>
+          <div style="display: flex; align-items: center;">
+            <h2 id="portalTitle">User Desk</h2>
+            <span id="roleTag" class="badge"></span>
+          </div>
+          <div id="accountMeta" class="sub"></div>
+        </div>
+        <button type="button" class="btn btn-outline-rose" onclick="signOut()">Logout</button>
+      </div>
+
+      <div id="dashNotice" class="notice hidden" style="margin-top: 0; margin-bottom: 16px;"></div>
+
+      <div class="two-col">
+        <!-- Profile Update -->
+        <div class="box" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 12px;">Profile Settings</h3>
+          <form id="profileForm">
+            <div class="group">
+              <label for="editName">Name</label>
+              <input id="editName" type="text" required />
+            </div>
+            <div class="group">
+              <label for="editEmail">Email</label>
+              <input id="editEmail" type="email" required />
+            </div>
+            <button type="submit" class="btn btn-teal" style="width: auto;">Update Profile</button>
+          </form>
+        </div>
+
+        <!-- Requests -->
+        <div class="box" style="margin-bottom: 0;">
+          <h3 style="margin-bottom: 12px;">Access Requests</h3>
+          <form id="requestForm" style="display: flex; gap: 8px; margin-bottom: 12px;">
+            <input id="requestTitle" type="text" placeholder="New request title..." required />
+            <button type="submit" class="btn btn-teal" style="width: auto; white-space: nowrap;">Add</button>
+          </form>
+          <div id="requestList"></div>
+        </div>
+      </div>
+
+      <!-- Admin Section -->
+      <div id="managerBox" class="box hidden">
+        <h3 style="margin-bottom: 12px;">Manager — Team Accounts</h3>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="accountsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let authMode = 'register';
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('btnRegisterTab').classList.toggle('active', isReg);
+      document.getElementById('btnSigninTab').classList.toggle('active', !isReg);
+      document.getElementById('fullNameGroup').classList.toggle('hidden', !isReg);
+      document.getElementById('roleGroup').classList.toggle('hidden', !isReg);
+      document.getElementById('authSubmit').textContent = isReg ? 'Create Account' : 'Sign In';
+      clearNotice('authNotice');
+    }
+
+    function showNotice(id, msg, isErr = false) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `notice ${isErr ? 'error' : 'success'}`;
+      el.classList.remove('hidden');
+    }
+
+    function clearNotice(id) {
+      const el = document.getElementById(id);
+      el.textContent = '';
+      el.className = 'notice hidden';
+    }
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearNotice('authNotice');
+
+      const endpoint = authMode === 'register' ? '/api/v1/register' : '/api/v1/signin';
+      const payload =
+        authMode === 'register'
+          ? {
+              fullName: document.getElementById('fullName').value,
+              email: document.getElementById('email').value,
+              password: document.getElementById('password').value,
+              role: document.getElementById('role').value
+            }
+          : {
+              email: document.getElementById('email').value,
+              password: document.getElementById('password').value
+            };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) return showNotice('authNotice', data.message || 'Failed.', true);
+
+        localStorage.setItem('desk_token', data.token);
+        await loadWorkspace(data.token);
+      } catch {
+        showNotice('authNotice', 'Cannot reach server.', true);
+      }
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('desk_token');
+      const res = await fetch('/api/v1/me', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          fullName: document.getElementById('editName').value,
+          email: document.getElementById('editEmail').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) return showNotice('dashNotice', data.message || 'Update failed.', true);
+
+      if (data.token) localStorage.setItem('desk_token', data.token);
+      showNotice('dashNotice', data.message, false);
+      await loadWorkspace(localStorage.getItem('desk_token'));
+    });
+
+    document.getElementById('requestForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('desk_token');
+      const titleInput = document.getElementById('requestTitle');
+      const res = await fetch('/api/v1/requests', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ title: titleInput.value })
+      });
+      const data = await res.json();
+      if (!res.ok) return showNotice('dashNotice', data.message || 'Could not add.', true);
+
+      titleInput.value = '';
+      showNotice('dashNotice', data.message, false);
+      await loadWorkspace(token);
+    });
+
+    async function loadWorkspace(token) {
+      const res = await fetch('/api/v1/requests', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) return signOut();
+
+      const data = await res.json();
+      document.getElementById('authBox').classList.add('hidden');
+      document.getElementById('dashBox').classList.remove('hidden');
+
+      const { account, requests } = data;
+      const isMgr = account.role === 'manager';
+
+      document.getElementById('portalTitle').textContent = isMgr ? 'Manager Desk' : 'Member Desk';
+      document.getElementById('accountMeta').textContent = `${account.fullName} · ${account.email}`;
+
+      const tag = document.getElementById('roleTag');
+      tag.textContent = account.role;
+      tag.className = `badge ${isMgr ? 'badge-manager' : 'badge-member'}`;
+
+      document.getElementById('editName').value = account.fullName;
+      document.getElementById('editEmail').value = account.email;
+
+      document.getElementById('requestList').innerHTML = requests.length
+        ? requests
+            .map(
+              (r) => `
+              <div class="req-row">
+                <span>${r.title}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="status-pill">${r.status}</span>
+                  ${
+                    isMgr && r.status === 'pending'
+                      ? `<button class="btn btn-mini btn-tint" onclick="setReqStatus(${r.id}, 'approved')">Approve</button>`
+                      : ''
+                  }
+                </div>
+              </div>
+            `
+            )
+            .join('')
+        : '<p class="sub">No requests yet.</p>';
+
+      const mgrBox = document.getElementById('managerBox');
+      if (isMgr) {
+        mgrBox.classList.remove('hidden');
+        await loadAccounts(token, account.id);
+      } else {
+        mgrBox.classList.add('hidden');
+      }
+    }
+
+    async function setReqStatus(id, status) {
+      const token = localStorage.getItem('desk_token');
+      const res = await fetch(`/api/v1/requests/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ status })
+      });
+      const data = await res.json();
+      if (!res.ok) return showNotice('dashNotice', data.message, true);
+      showNotice('dashNotice', data.message, false);
+      await loadWorkspace(token);
+    }
+
+    async function loadAccounts(token, currentId) {
+      const res = await fetch('/api/v1/accounts', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+
+      document.getElementById('accountsTableBody').innerHTML = data.accounts
+        .map((a) => {
+          const nextRole = a.role === 'manager' ? 'member' : 'manager';
+          return `
+            <tr>
+              <td>${a.id}</td>
+              <td><strong>${a.fullName}</strong></td>
+              <td>${a.email}</td>
+              <td>${a.role}</td>
+              <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-mini btn-tint" onclick="switchAccountRole(${a.id}, '${nextRole}')">
+                  Make ${nextRole}
+                </button>
+                ${
+                  a.id !== currentId
+                    ? `<button class="btn btn-mini btn-danger" onclick="removeAccount(${a.id})">Delete</button>`
+                    : ''
+                }
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    async function switchAccountRole(id, role) {
+      const token = localStorage.getItem('desk_token');
+      const res = await fetch(`/api/v1/accounts/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ role })
+      });
+      const data = await res.json();
+      if (!res.ok) return showNotice('dashNotice', data.message, true);
+      showNotice('dashNotice', data.message, false);
+      await loadWorkspace(token);
+    }
+
+    async function removeAccount(id) {
+      const token = localStorage.getItem('desk_token');
+      const res = await fetch(`/api/v1/accounts/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (!res.ok) return showNotice('dashNotice', data.message, true);
+      showNotice('dashNotice', data.message, false);
+      await loadWorkspace(token);
+    }
+
+    function signOut() {
+      localStorage.removeItem('desk_token');
+      document.getElementById('dashBox').classList.add('hidden');
+      document.getElementById('authBox').classList.remove('hidden');
+      document.getElementById('authForm').reset();
+      clearNotice('authNotice');
+      clearNotice('dashNotice');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('desk_token');
+      if (saved) loadWorkspace(saved);
+    });
+  </script>
+</body>
+</html>
